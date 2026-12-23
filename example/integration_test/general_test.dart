@@ -3282,7 +3282,7 @@ void main() {
           expect(lastStatus, equals(TaskStatus.failed));
           expect(
             lastException?.description,
-            equals('Cannot resume: ETag is not identical, or is weak'),
+            equals('Cannot resume: ETag is not identical'),
           );
         }
       },

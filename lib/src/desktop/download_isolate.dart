@@ -87,8 +87,8 @@ Future<void> doDownloadTask(
       }
       isResume =
           isResume && response.statusCode == 206; // confirm resume response
-      if (isResume && (eTagHeader != eTag || eTag?.startsWith('W/') == true)) {
-        throw TaskException('Cannot resume: ETag is not identical, or is weak');
+      if (isResume && eTagHeader != eTag) {
+        throw TaskException('Cannot resume: ETag is not identical');
       }
       if (!downloadTask.hasFilename) {
         downloadTask = await taskWithSuggestedFilename(

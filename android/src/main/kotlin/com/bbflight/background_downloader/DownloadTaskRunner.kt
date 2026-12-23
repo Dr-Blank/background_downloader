@@ -103,12 +103,12 @@ class DownloadTaskRunner(context: TaskJobContext) : TaskRunner(context) {
                 deleteTempFile()
                 return TaskStatus.failed
             }
-            if (isResume && (eTagHeader != eTag || eTag?.startsWith("W/") == true)) {
+            if (isResume && eTagHeader != eTag) {
                 deleteTempFile()
-                Log.i(TAG, "Cannot resume: ETag is not identical, or is weak")
+                Log.i(TAG, "Cannot resume: ETag is not identical")
                 taskException = TaskException(
                     ExceptionType.resume,
-                    description = "Cannot resume: ETag is not identical, or is weak"
+                    description = "Cannot resume: ETag is not identical"
                 )
                 return TaskStatus.failed
             }
